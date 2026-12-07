@@ -3,3 +3,31 @@ Apache можно не запускать
 VSCode → открыть папку проекта
 Терминал → php -S 127.0.0.1:8000 core/router.php
 Браузер → http://127.0.0.1:8000
+
+
+
+
+
+Сценарий 1: улучшил ядро (например, добавил раздел «Акции»)
+
+cd D:\laragon\www\balkonika\core
+git add .
+git commit -m "ядро: раздел Акции + миграция 002"
+git push
+
+Потом на сайте клиента: обновил папку core/ → запустил миграции → готово. Все клиенты получают фичу.
+
+
+Сценарий 2: поменял дизайн/тексты балконики
+
+cd D:\laragon\www\balkonika
+git add .
+git commit -m "тема: новый блок отзывов"
+git push
+
+
+Сценарий 3: новый клиент («мастер на час») — сайт за вечер
+
+mkdir D:\laragon\www\master
+cd D:\laragon\www\master
+git clone https://github.com/delloff/lynxcore core     # ядро приехало целиком
