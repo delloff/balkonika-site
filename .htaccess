@@ -1,0 +1,23 @@
+RewriteEngine On
+RewriteBase /
+
+# Запрет прямого доступа к router.php (он нужен ТОЛЬКО локально)
+<Files "router.php">
+    Require all denied
+</Files>
+
+# Если файл или папка существуют — отдаём как есть
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Статика темы физически лежит в theme/assets
+RewriteRule ^assets/(.*)$ theme/assets/$1 [QSA,L]
+
+# Админка физически лежит в core/admin
+RewriteRule ^admin/(.*)$ core/admin/$1 [QSA,L]
+
+# Прямой доступ к ядру закрыт
+RewriteRule ^core/ - [F,L]
+
+# Всё остальное → ядро
+RewriteRule ^(.*)$ core/index.php [QSA,L]
