@@ -432,3 +432,20 @@ html{scroll-behavior:auto}
   .error-404 h1{font-size:30px}
   .error-404-links{grid-template-columns:1fr;gap:24px;max-width:100%}
 }
+
+/* Ценовой бейдж на карточке услуги — как в статичном эталоне */
+.svc-price {
+    position: absolute;
+    top: 14px;
+    right: -4px;
+    background: var(--tape);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    padding: 6px 13px;
+    font-family: var(--disp);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: .04em;
+    transform: rotate(2deg);
+    transition: transform .2s;
+}
