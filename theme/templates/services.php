@@ -15,3 +15,9 @@
     </div>
   </div>
 </section>
+
+<?php if (!empty($sys_page['content'])): ?>
+<section class="sys-content wrap">
+  <?= $sys_page['content'] ?>
+</section>
+<?php endif; ?>

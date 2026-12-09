@@ -61,3 +61,9 @@
     <p class="est-note">* Цены предварительные и зависят от материалов. Точная смета — после бесплатного замера.</p>
   </div>
 </section>
+
+<?php if (!empty($sys_page['content'])): ?>
+<section class="sys-content wrap">
+  <?= $sys_page['content'] ?>
+</section>
+<?php endif; ?>

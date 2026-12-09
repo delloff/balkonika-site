@@ -26,3 +26,9 @@
 </section>
 
 <div class="lightbox" id="lightbox"><img src="" alt=""></div>
+
+<?php if (!empty($sys_page['content'])): ?>
+<section class="sys-content wrap">
+  <?= $sys_page['content'] ?>
+</section>
+<?php endif; ?>
