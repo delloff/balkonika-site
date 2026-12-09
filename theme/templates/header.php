@@ -4,8 +4,12 @@ $menu_pages     = get_menu_pages();
 $nav_categories = get_nav_categories();
 $gallery_cats   = get_gallery_cats();
 
-$page_title = $page_title ?? 'Отделка балконов и лоджий в Минске под ключ — Балконика';
-$page_desc  = $page_desc  ?? 'Отделка балконов и лоджий под ключ в Минске: утепление, остекление ПВХ, обшивка вагонкой. Фиксированная цена в договоре от 1 800 BYN, гарантия 2 года. Бесплатный замер.';
+$default_title = 'Отделка балконов и лоджий в Минске под ключ — Балконика';
+$default_desc  = 'Отделка балконов и лоджий под ключ в Минске: утепление, остекление ПВХ, обшивка вагонкой. Фиксированная цена в договоре от 1 800 BYN, гарантия 2 года. Бесплатный замер.';
+
+// Приоритет: поле из SEO-таблицы → значение, заданное маршрутом → дефолт
+$page_title = (!empty($page_meta_title) ? $page_meta_title : null) ?? $page_title ?? $default_title;
+$page_desc  = (!empty($page_meta_desc)  ? $page_meta_desc  : null) ?? $page_desc  ?? $default_desc;
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -14,6 +18,11 @@ $page_desc  = $page_desc  ?? 'Отделка балконов и лоджий п
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= e($page_title) ?></title>
 <meta name="description" content="<?= e($page_desc) ?>">
+<!-- Open Graph: превью при шаринге в мессенджерах/соцсетях -->
+<meta property="og:title" content="<?= e($page_title) ?>">
+<meta property="og:description" content="<?= e($page_desc) ?>">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://<?= e(SITE_DOMAIN . ($_SERVER['REQUEST_URI'] ?? '/')) ?>">
 <meta name="theme-color" content="#F6F6F3">
 <link rel="icon" type="image/png" href="<?= ASSETS_URL ?>/images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
