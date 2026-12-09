@@ -385,3 +385,6 @@ html{scroll-behavior:auto}
 }
 
 .price-badge{display:inline-block;margin-left:-20px;padding:3px 8px;border:2px dashed var(--sky-ink);color:var(--sky-ink);background:rgba(255,255,255,.5);border-radius:8px;font-family:var(--disp);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;vertical-align:top;transform:translateY(-18px) rotate(6deg)}
+
+.cat-content{margin:26px 0;line-height:1.7}
+.cat-content p{margin-bottom:12px}

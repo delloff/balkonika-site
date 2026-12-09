@@ -19,5 +19,18 @@ RewriteRule ^admin/(.*)$ core/admin/$1 [QSA,L]
 # Прямой доступ к ядру закрыт
 RewriteRule ^core/ - [F,L]
 
+# Конфиги и служебные файлы недоступны по HTTP
+RewriteRule ^(config\.php|config\.example\.php|manual\.txt)$ - [F,L]
+
+# Дампы БД, логи, .env недоступны
+RewriteRule \.(sql|env|log)$ - [F,L]
+
+# Скрытые файлы (.git и т.п.) закрыты, кроме .well-known (нужен для SSL)
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule (^|/)\. - [F,L]
+
+# PHP-файлы темы нельзя вызывать напрямую
+RewriteRule ^theme/.*\.php$ - [F,L]
+
 # Всё остальное → ядро
 RewriteRule ^(.*)$ core/index.php [QSA,L]
