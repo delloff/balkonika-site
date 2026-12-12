@@ -72,7 +72,7 @@
 <?php $bp = price_for_service_title($s['title']); ?>
 <a class="svc-card rv" href="/<?= e($s['category_slug']) ?>/<?= e($s['slug']) ?>/">
 <span class="svc-photo">
-<img src="<?= $s['image'] ? UPLOADS_URL . '/services/' . e($s['image']) : ASSETS_URL . '/images/services/' . e($s['slug']) . '.jpg' ?>" alt="<?= e($s['title']) ?>">
+<img src="<?= $s['image'] ? UPLOADS_URL . '/services/' . e($s['image']) : ASSETS_URL . '/images/services/' . e($s['slug']) . '.jpg' ?>" alt="<?= e($s['title']) ?>" loading="lazy" decoding="async">
 <span class="svc-num"><?= sprintf('%02d', $s['order'] ?: 1) ?></span>
 <?php if ($bp): ?>
 <span class="svc-price">от <?= number_format($bp['amount'], 0, ',', ' ') ?> <?= e($bp['unit']) ?></span>

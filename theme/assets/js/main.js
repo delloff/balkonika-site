@@ -29,28 +29,6 @@ $$('[data-modal-close]').forEach(b => b.addEventListener('click', closeModal));
 if (modal) modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 
 /* callback forms */
-function getCookie(n) { const m = document.cookie.match(new RegExp('(^| )' + n + '=([^;]+)')); return m ? decodeURIComponent(m[2]) : null; }
-document.querySelectorAll('input[name="phone"]').forEach(input => {
-  const format = d => {
-    let out = '+375';
-    if (d.length > 0) out += ' ' + d.slice(0, 2);
-    if (d.length > 2) out += ' ' + d.slice(2, 5);
-    if (d.length > 5) out += ' ' + d.slice(5, 7);
-    if (d.length > 7) out += ' ' + d.slice(7, 9);
-    return out;
-  };
-  input.addEventListener('input', function () {
-    let d = this.value.replace(/\D/g, '');
-    if (d.startsWith('375')) d = d.slice(3);
-    this.value = format(d.slice(0, 9));
-  });
-  input.addEventListener('focus', function () {
-    if (!this.value) this.value = '+375 ';
-  });
-  input.addEventListener('keydown', function (e) {
-    if (e.key === 'Backspace' && this.value.length <= 6) e.preventDefault();
-  });
-});
 $$('form.callback-form').forEach(form => {
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -64,7 +42,6 @@ $$('form.callback-form').forEach(form => {
     try {
       const r = await fetch('/callback/', {
         method: 'POST',
-        headers: { 'X-CSRFToken': getCookie('csrftoken') },
         body: new FormData(form),
       });
       let j;
