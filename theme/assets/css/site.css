@@ -433,19 +433,14 @@ html{scroll-behavior:auto}
   .error-404-links{grid-template-columns:1fr;gap:24px;max-width:100%}
 }
 
-/* Ценовой бейдж на карточке услуги — как в статичном эталоне */
-.svc-price {
-    position: absolute;
-    top: 14px;
-    right: -4px;
-    background: var(--tape);
-    border: 2px solid var(--ink);
-    box-shadow: 3px 3px 0 var(--ink);
-    padding: 6px 13px;
-    font-family: var(--disp);
-    font-weight: 700;
-    font-size: 16px;
-    letter-spacing: .04em;
-    transform: rotate(2deg);
-    transition: transform .2s;
-}
+/* модалка расчёта */
+.calc-summary{background:#fff;border:2px dashed var(--sky-ink);border-radius:12px;padding:12px 16px;margin:0 0 18px;font-family:var(--sans);font-size:15px;color:#3C4246;text-align:left;max-height:170px;overflow:auto}
+.calc-summary div{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.calc-summary div b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc-summary .cs-head{display:block;font-weight:700;color:var(--ink);border-bottom:2px solid var(--ink)}
+.calc-summary .cs-total{border-bottom:0;border-top:2px solid var(--ink);font-weight:700;color:var(--sky-ink)}
+.calc-field{display:flex;align-items:center;gap:14px;margin-bottom:14px;text-align:left}
+.calc-field:last-of-type{margin-bottom:20px}
+.calc-field label{flex:0 0 200px;font-family:var(--body);font-weight:700;font-size:19px;letter-spacing:.02em;color:var(--txt)}
+.calc-field .in{flex:1;margin:0;font-size:17px}
+@media(max-width:640px){.calc-field{flex-direction:column;align-items:stretch;gap:6px}.calc-field label{flex:none}}

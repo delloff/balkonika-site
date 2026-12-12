@@ -131,8 +131,8 @@
             <div id="estOpts"></div>
             <div class="prow total"><span>Стоимость за всё</span><span class="v" id="estTotal">от 0 BYN</span></div>
           </div>
-          <small>* Цены предварительные и зависят от материалов. Точная смета — после бесплатного замера.</small>
-          <button class="btn" id="calcFix" data-modal-open>Зафиксировать эту цену</button>
+          <small>* Окончательное фиксирование цены и точная смета после бесплатного замера.</small>
+          <button class="btn" id="calcFix" type="button">Зафиксировать эту цену</button>
         </div>
       </div>
     </div>

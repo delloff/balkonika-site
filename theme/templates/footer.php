@@ -58,6 +58,30 @@ $menu_pages = get_menu_pages();
 </form>
 </div>
 </div>
+<div class="modal" id="calcModal">
+<div class="modal-card">
+<button class="modal-close" data-calc-close aria-label="Закрыть">×</button>
+<h3>
+<span class="modal-title-main">Отправьте нам этот расчёт</span>
+<span class="modal-title-sub">мы перезвоним</span>
+</h3>
+<div class="calc-summary" id="calcSummary"></div>
+<form class="callback-form" action="/callback/" method="post">
+<input type="hidden" name="comment" id="calcComment" value="">
+<div class="calc-field">
+<label for="calcName">Ваше имя</label>
+<input class="in" id="calcName" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+</div>
+<div class="calc-field">
+<label for="calcPhone">Ваш номер для связи</label>
+<input class="in" id="calcPhone" name="phone" type="tel" value="+375 " required placeholder="29 123 45 67">
+</div>
+<button class="btn btn-dark" type="submit">Отправить</button>
+<p class="f-note">Отправка бесплатна</p>
+<p class="form-status"></p>
+</form>
+</div>
+</div>
 <script src="<?= ASSETS_URL ?>/js/main.js"></script>
 </body>
 </html>

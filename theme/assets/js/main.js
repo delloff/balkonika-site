@@ -67,11 +67,15 @@ $$('form.callback-form').forEach(form => {
         headers: { 'X-CSRFToken': getCookie('csrftoken') },
         body: new FormData(form),
       });
-      const j = await r.json();
+      let j;
+      try { j = await r.json(); } catch (e) { j = { ok: r.ok }; }
       if (j.ok) {
         const ok = form.parentElement.querySelector('.form-ok');
         if (ok) { form.style.display = 'none'; ok.hidden = false; }
-        else { if (st) { st.textContent = 'Спасибо! Заявка принята — скоро перезвоним.'; st.className = 'form-status ok'; } form.reset(); }
+        else {
+          if (st) { st.textContent = 'Спасибо! Заявка принята — скоро перезвоним.'; st.className = 'form-status ok'; }
+          form.reset();
+        }
       } else if (st) { st.textContent = j.error || 'Проверьте номер телефона.'; st.className = 'form-status err'; }
     } catch {
       if (st) { st.textContent = 'Ошибка отправки. Позвоните нам напрямую.'; st.className = 'form-status err'; }
@@ -248,11 +252,45 @@ if (calcSec) {
   render('balcon');
   calc();
 
-  $('#calcFix').addEventListener('click', () => {
-    const ta = document.querySelector('#modal textarea[name=comment]');
-    if (ta) ta.value = 'Расчёт с сайта: ' + estHead.textContent + ', ' + estWork.textContent + '; итого ≈ ' + estTotal.textContent.replace('от ', '');
-  });
+
+    /* Модалка «Отправить расчёт» */
+  const calcModal = document.getElementById('calcModal');
+  const calcSummary = document.getElementById('calcSummary');
+  const calcComment = document.getElementById('calcComment');
+
+  function calcRows() {
+    const rows = [[estWork.textContent, estBase.textContent + ' BYN']];
+    estOpts.querySelectorAll('.prow').forEach(p => {
+      const s = [...p.querySelectorAll('span')];
+      if (s.length >= 2) rows.push([s[0].textContent, s[1].textContent + ' BYN']);
+    });
+    return rows;
+  }
+  function openCalcModal() {
+    const header = estHead.textContent;
+    const rows = calcRows();
+    const total = estTotal.textContent;
+    const lines = ['Расчёт с сайта: ' + header]
+      .concat(rows.map(([n, c]) => n + ' — ' + c))
+      .concat(['ИТОГО: ' + total]);
+    calcComment.value = lines.join('\n');
+    calcSummary.innerHTML =
+      '<div class="cs-head">' + header + '</div>' +
+      rows.map(([n, c]) => '<div><span>' + n + '</span><b>' + c + '</b></div>').join('') +
+      '<div class="cs-total"><span>ИТОГО</span><b>' + total + '</b></div>';
+    calcModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCalcModal() {
+    calcModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('calcFix').addEventListener('click', openCalcModal);
+  calcModal.querySelectorAll('[data-calc-close]').forEach(b => b.addEventListener('click', closeCalcModal));
+  calcModal.addEventListener('click', e => { if (e.target === calcModal) closeCalcModal(); });
 }
+
+
 /* ========== КАЛЬКУЛЯТОР: конец ========== */
 
 /* ползунок длины на странице цен */
