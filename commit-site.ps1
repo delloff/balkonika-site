@@ -1,4 +1,4 @@
-param([string]$msg = "")
+﻿param([string]$msg = "")
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
 Set-Location $PSScriptRoot
