@@ -1,3 +1,4 @@
+Options -Indexes
 RewriteEngine On
 RewriteBase /
 
@@ -6,34 +7,35 @@ RewriteBase /
     Require all denied
 </Files>
 
-# Если файл или папка существуют — отдаём как есть
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-
-# Статика темы физически лежит в theme/assets
-RewriteRule ^assets/(.*)$ theme/assets/$1 [QSA,L]
-
-# Админка физически лежит в core/admin
-RewriteRule ^admin/(.*)$ core/admin/$1 [QSA,L]
-
-# Прямой доступ к ядру закрыт
-RewriteRule ^core/ - [F,L]
-
-# App-слой сайта закрыт от прямого доступа
-RewriteRule ^app/ - [F,L]
+# Прямой доступ к ядру и app-слою закрыт
+RewriteRule ^core/ - [F]
+RewriteRule ^app/ - [F]
 
 # Конфиги и служебные файлы недоступны по HTTP
-RewriteRule ^(config\.php|config\.example\.php|manual\.txt)$ - [F,L]
+RewriteRule ^(config\.php|config\.example\.php|manual\.txt)$ - [F]
 
 # Дампы БД, логи, .env недоступны
-RewriteRule \.(sql|env|log)$ - [F,L]
+RewriteRule \.(sql|env|log)$ - [F]
 
 # Скрытые файлы (.git и т.п.) закрыты, кроме .well-known (нужен для SSL)
 RewriteCond %{REQUEST_URI} !^/\.well-known/
-RewriteRule (^|/)\. - [F,L]
+RewriteRule (^|/)\. - [F]
 
 # PHP-файлы темы нельзя вызывать напрямую
-RewriteRule ^theme/.*\.php$ - [F,L]
+RewriteRule ^theme/.*\.php$ - [F]
+
+# Статика темы физически лежит в theme/assets
+RewriteRule ^assets/(.*)$ theme/assets/$1 [QSA,END]
+
+# Админка: сначала страницы сайта (app/admin), затем ядро (core/admin)
+RewriteCond app/admin/$1 -f
+RewriteRule ^admin/(.*)$ app/admin/$1 [QSA,END]
+RewriteRule ^admin/(.*)$ core/admin/$1 [QSA,END]
+
+# Существующие файлы и папки отдаём как есть
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [END]
 
 # Всё остальное → ядро
-RewriteRule ^(.*)$ core/index.php [QSA,L]
+RewriteRule ^(.*)$ core/index.php [QSA,END]
