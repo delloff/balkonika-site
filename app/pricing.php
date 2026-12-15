@@ -4,7 +4,7 @@
 
 /** Данные для калькулятора */
 function get_calc_data(): array {
-    global $pdo;
+    $pdo = db();
     return [
         'balcon' => $pdo->query("SELECT name, price_base AS base, price_per_m AS per_m, row_type AS type FROM price_balcon WHERE published = 1 ORDER BY `order`, id")->fetchAll(),
         'loggia' => $pdo->query("SELECT name, price_base AS base, price_per_m AS per_m, row_type AS type FROM price_loggia WHERE published = 1 ORDER BY `order`, id")->fetchAll(),
@@ -44,7 +44,7 @@ const PRICE_MAP = [
  * Возвращает ['amount' => int, 'unit' => string] или null.
  */
 function price_lookup(string $target): ?array {
-    global $pdo;
+    $pdo = db();
 
     if ($target === '@min_work') {
         $m = $pdo->query("SELECT MIN(price_base) AS m FROM (
@@ -76,7 +76,7 @@ function price_lookup(string $target): ?array {
 
 /** Цена для бейджа карточки на главной. */
 function price_for_service_title(string $title): ?array {
-    global $pdo;
+    $pdo = db();
     $title = trim($title);
 
     $catStmt = $pdo->prepare("SELECT name FROM service_cats WHERE LOWER(name) = LOWER(?) LIMIT 1");
